@@ -1,0 +1,41 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>피부미용 필기 · 문제 찾기</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:22px;background:#f4f6f2;color:#153934;font:16px/1.6 system-ui;word-break:keep-all}header{padding:24px;background:#123e39;color:white;border-radius:20px}h1,h2,p{margin:6px 0}small{color:#54736e}header small{color:#b6edcf;letter-spacing:2px}section,article{background:white;border-radius:15px;padding:17px;margin:12px 0}a,button,input,select{font:inherit;color:#175949;border:1px solid #ccded4;background:white;border-radius:10px;padding:9px;margin:3px 1px;display:inline-block;text-decoration:none;cursor:pointer}input{width:185px}a:hover,button:hover,.yes{background:#dcf5df}.no{background:#ffded8;color:#923b25}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:6px}.grid button{font-size:15px;text-align:left}.on{background:#184e45!important;color:white}b{display:block;font-size:22px}.line{border-top:1px solid #e4ebe8;padding:12px 0}.line a{font-size:14px;padding:5px 9px}summary{cursor:pointer;font-weight:bold}h2{font-size:20px}nav{margin-top:10px}output{display:block;margin:10px 0}article button{min-width:44%}em{font-style:normal;color:#996336} @media(max-width:520px){body{padding:10px}h1{font-size:25px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+<header><small>2020 — 2026　/　미용사(피부)</small><h1>필기 문제 찾기</h1>복원 모의고사 480개 문항 위치와 유튜브 응용 2문항
+<nav><a href="#quiz">유튜브 문제 풀기</a> <a href="#bank">과목별 찾기</a></nav></header>
+<section id="quiz"><h2>유튜브에서 확인한 두 문제</h2>이기적 영진닷컴 · 2025년 11월 공개 · 영상에 나온 내용을 바탕으로 새로 쓴 문제입니다. 보기를 누르면 개념이 열립니다.</section>
+<section><details><summary>추가 무료 영상 5편 보기</summary><p>문항별 검증 전이라 집계에서 제외했습니다. 영상 제목에 기출과 예상이 함께 표시된 자료도 있습니다.</p><div id="videos"></div></details></section>
+<section id="bank"><h2>과목별 문항 색인</h2><p>과목을 선택한 뒤 아래 회차 버튼을 누르면 해당 시험지가 열립니다. 시험지에서 표시된 문제 번호를 찾아보세요.</p>
+<div id="cats" class="grid"></div><p id="gap"></p>
+<select id="year" aria-label="회차"><option value="-1">모든 회차</option></select>
+<input id="term" type="search" aria-label="주제 검색" placeholder="예) 우드램프">
+<button id="clear">전체 보기</button>
+<output id="total"></output><div id="list"></div></section>
+<section><details><summary>자료와 중복 확인 기준</summary>
+<p>모두CBT의 미용사(피부) 기출복원 모의고사 2020~2025년 각 1회와 2026년 2회입니다. 연도는 자료 표기 기준이며 실제 시험일은 확인되지 않았습니다. 원문과 해설은 출처에서 확인하세요. 법규는 응시 시점의 기준을 별도로 확인하세요.</p>
+<p>각 회차의 1~24번, 25~30번, 31~36번, 37~43번, 44~60번을 순서대로 다섯 영역에 배정했습니다. 경계에 걸친 문제도 한 번만 셌습니다. 공백과 문장부호, 선택지 순서를 제외하고 질문과 보기를 대조했습니다. 표현이 다른 유사 문제는 대표 주제별로 묶었습니다. 주제 수는 고유 문항 수와 다릅니다.</p>
+<p>유튜브 연도는 게시 연도입니다. 피지막 문제는 2022년 20번과 개념이 겹칩니다. 두 영상의 공개 미리보기에서 확인한 문제를 재구성했습니다. 인터넷 연결은 외부 자료를 열 때 필요합니다.</p></details></section>
+<script>
+const $=x=>document.getElementById(x),yt='https://www.youtube.com/watch?v=',link=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a>'
+const qs=[
+['피지막','HRgwd2fD25Q','건강한 피부에서 땀과 피지가 만드는 얇은 보호막은 대체로 어떤 성질일까요?',['중성','강한 알칼리성','약산성','강한 산성'],2,'피지막은 피부 표면을 약산성으로 유지하는 데 기여합니다. 산도 수치가 7이면 중성이고, 그보다 조금 낮으면 약산성입니다. 피부는 보통 5 안팎으로 기억하세요.'],
+['심장순환','KuanfM6kd04','온몸을 돌며 산소를 전달한 혈액이 대정맥을 지나 처음 들어가는 심장 공간은 어디일까요?',['우심실','좌심방','좌심실','우심방'],3,'심방은 혈액을 받고 심실은 내보냅니다. 온몸 → 대정맥 → 우심방 → 우심실 → 폐 순서입니다. 폐에서 돌아온 혈액은 좌심방으로 들어갑니다.']]
+qs.forEach(([tag,v,q,a,k,n],i)=>{
+let box=document.createElement('article');box.innerHTML='<small>'+['피부미용이론','해부생리학'][i]+' · '+link(yt+v,'영상 '+(i+1)+'번')+'</small><h2>'+q+'</h2>'+a.map((t,j)=>'<button>'+('①②③④'[j])+' '+t+'</button>').join('')+'<output aria-live="polite"></output>'
+let buttons=[...box.querySelectorAll('button')];buttons.forEach((b,j)=>b.onclick=()=>{buttons.forEach((c,l)=>c.className=l===k?'yes':l===j?'no':'');box.lastChild.innerHTML='<strong>'+(k===j?'정답입니다':'다시 기억해 두세요')+' · '+a[k]+'</strong><p>'+n+'</p>'});$('quiz').append(box)})
+$('videos').innerHTML=[['VrGGauSdfU0','해부생리학 풀이 2편'],['EdBq8QxLdyg','피부미용기기학 풀이'],['MGX8V01spKI','화장품학 25문항 강의'],['3mtT5CONES0','기출·예상 12편'],['-OgjetoSBws','기출·예상 16편']].map(([v,t])=>link(yt+v,t)).join(' ')
+let names=['피부미용이론','해부생리학','피부미용기기학','화장품학','공중위생관리학'],years=['2026년 2회','2026년 1회','2025년','2024년','2023년','2022년','2021년','2020년','유튜브'],cat=-1
+years.forEach((y,i)=>$('year').add(new Option(y,i)))
+let data='업무범위 지성피부 수분부족 딥클렌징 클렌징목적 클렌징동작 딥클렌징 제품선택 모세혈관확장 쓰다듬기 마사지효과 벨벳마스크 팩사용 왁싱 왁싱 셀룰라이트 림프관리 광노화 표피층 자외선 비타민 표피세포 피부기능 피부질환 근육 소화기관 얼굴근육 호르몬 세포소기관 신경계 우드램프 분석기기 고주파 전기단위 피지연화 전기금기 화장품정의 보디·모발 산화방지 향수농도 기능성화장품 기초화장품 자외선차단 열탕소독 소독강도 손소독 고압증기멸균 자외선소독 대기오염 생백신 감각온도 보건지표 위생해충 결핵 의약품사용제한 영업시간 위생평가 과태료 명예감시원 출장미용 미용역사 촉진 피부분석 클렌징제품 클렌징순서 딥클렌징목적 클렌징동작 제품선택 민감피부 마사지동작 마사지효과 팩사용 팩선택 영구제모 제모크림 림프관리 마무리 천연보습인자 내인성노화 자외선 비타민 땀샘 피부면역 피부질환 세포막 뼈구조 소화기관 간뇌 호르몬 두개골 피지연화 진공흡입 전동브러시 분석기기 고주파간접법 스티머 가용화 정유 미백원료 안료 기능성화장품 향수농도 화장품요건 석탄산계수 소독액농도 열소독 멸균 미생물크기 사회보험 감염병분류 공중보건 음용수 획득면역 무기질 위생교육 게시의무 벌칙 변경신고 위생평가 영업신고 업무범위 피부유형 피부판별 스크럽 클렌징제품 클렌징목적 효소필링 여드름관리 건성관리 마사지동작 마사지금기 천연팩 팩사용 일시제모 왁싱 셀룰라이트 림프관리 피부발진 진피 내인성노화 표피층 자외선 피부질환 선천면역 췌장효소 심장근 얼굴근육 세포막 간기능 세포소기관 갈바닉음극 흡입롤러 교류 산도·이온 온열기기 우드램프 동물성원료 계면활성제 원료기능 기능성화장품 포장표시 정유 보디세정 소독법선택 소독약조건 가스멸균 미생물크기 자외선소독 수인성감염 기생충 비례사망지수 획득면역 공중보건 식중독 면허결격 의약품사용제한 행정처분 청문 과태료 면허정지 업무범위 피부분석 일광노출 딥클렌징 클렌징목적 클렌징동작 산필링 피부유형 화장수도포 마사지동작 마사지효과 벨벳마스크 팩제거 왁싱 왁싱 전신관리 림프관리 화상 땀샘 접촉피부염 비타민 표피세포 속발진 피부영양 세포소기관 췌장효소 근육 얼굴근육 소화기관 혈액 전기단위 전동브러시 이온도입 진공흡입 우드램프 산도 가용화 기초화장품 자외선차단 모발제품 원료기원 기능성화장품 파운데이션 소독법선택 자비소독 미생물크기 물리소독 혐기성균 식중독 직업환경 보건지표 인구구조 수인성감염 감각온도 위생영업 감시원 출장미용 면허결격 청문 기구소독 관리순서 일광노출 모세혈관확장 부분화장제거 클렌징제품 딥클렌징목적 효소필링 지성관리 모세혈관확장 마사지동작 마사지동작 석고마스크 팩선택 왁싱 전기제모 마무리 습포 천연보습인자 적외선 땀샘 광노화 자외선 손발톱 색소침착 혈액 호르몬 근육 혈관 척추 림프계 스티머 고주파간접법 전기단위 분석기기 피지연화 초음파 보습제 가용화 향수농도 수렴화장수 자외선차단 고형비누 기능성화장품 상수소독 소독강도 소독약조건 자비소독 물리소독 수질오염 수인성감염 생백신 기생충 영아사망률 질병예방 면허증 위생교육 의약품사용제한 과태료 위생기준 영업정지 관리준비 피부판별 문진 딥클렌징 클렌징목적 클렌징제품 산필링 건성관리 복합성관리 쓰다듬기 마사지금기 팩효과 팩선택 왁싱 제모크림 셀룰라이트 수요법 정맥류 표피층 피지막 체온조절 피지선 여드름 피부흡수 사지골격 췌장효소 삼투 적혈구 비뇨계 혈관 전동브러시 우드램프 분석기기 파라핀 직류·교류 이온 정유 향수발향 색상보정 원료기원 화장품정의 화장품요건 주름개선 증식억제 고압증기멸균 건열멸균 세균형태 에탄올 보건소 자연독 실내공기 비말감염 비타민 기생충 기구소독 개선명령 위생교육과태료 지위승계 위생등급 면허대여 업무범위 건성피부 피부유형 부분화장제거 산필링 클렌징제품 고마주 지성피부 마무리 마사지동작 마사지압력 벨벳마스크 필오프팩 왁싱 왁싱 습포 수요법 각질화 각질형성세포 피부층 자외선 모발주기 비타민 면포 흉곽 세포소기관 혈관 췌장호르몬 뼈구조 상피조직 색채관리 진공흡입 갈바닉양극 오존기 우드램프 파라핀 데오도란트 체질안료 오일 고형비누 화장수성분 자외선차단 기능성화장품 승홍수 미생물 가스소독 건열멸균 고압증기멸균 수질오염 실내공기 독소 인구구조 교차감염 감염경로 위생관리 행정처분 기구소독 폐쇄명령 위생등급 위생교육과태료 관리자세 피부분석 피부판별 부분화장제거 효소필링 클렌징목적 산필링 마무리 제품선택 마사지동작 마사지동작 석고마스크 벨벳마스크 영구제모 왁싱 림프관리 습포 화상 비타민 땀샘 광노화 피부면역 천연보습인자 표피층 뼈구조 소장 골격근 척추 세포소기관 림프계 직류·교류 전동브러시 색채관리 진공흡입 우드램프 오존기 정유 계면활성제 화장품보관 염료 정유 광물성원료 유화 석탄산계수 소독액농도 가스멸균 증기소독 소독약조건 수질오염 보건소 자연독 인구구조 감염병예방 인수공통감염 위생교육 미용보조 기구분리 법의목적 위생등급 위생교육과태료'.split(' ').map((t,i)=>({t,y:Math.floor(i/60),j:i%60+1,c:[24,30,36,43,60].findIndex(x=>i%60<x)}))
+qs.forEach(([t],c)=>data.push({t,c,y:8,j:c+1}))
+function draw(){
+$('cats').innerHTML=names.map((s,i)=>'<button class="'+(cat===i?'on':'')+'" onclick="cat='+i+';draw()">'+s+'<b>'+data.filter(d=>d.c===i).length+'문항</b></button>').join('')
+$('gap').textContent='과목당 100개 기준으로 해부생리학 51개 · 기기학 52개 · 화장품학 44개가 더 필요합니다.'
+let a=data.filter(d=>(cat<0||cat===d.c)&&($('year').value<0||d.y==$('year').value)&&d.t.includes($('term').value.trim())),m=new Map
+for(let d of a){let key=names[d.c]+'  ·  '+d.t;if(!m.has(key))m.set(key,[]);m.get(key).push(d)}
+$('total').textContent=a.length+'문항  /  '+m.size+'개 주제 묶음 · 빈도순'
+$('list').innerHTML=[...m].sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>'<div class="line"><strong>'+k+'</strong>　<em>'+v.length+'문항</em><br>'+v.map(d=>d.y===8?'<a href="#quiz">유튜브 '+d.j+'번</a>':link('https://www.moducbt.com/exam/pdf/'+(114560+d.y),years[d.y]+' · '+d.j+'번')).join(' ')+'</div>').join('')||'검색어를 짧게 입력하거나 전체 보기를 눌러 주세요.'
+}
+$('term').oninput=$('year').onchange=draw;$('clear').onclick=()=>{cat=-1;$('year').value=-1;$('term').value='';draw()};draw()
+</script></html>
